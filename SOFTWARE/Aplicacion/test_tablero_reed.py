@@ -30,7 +30,7 @@ except ImportError:
     serial = None
 
 #
-PUERTO = "COM4"
+PUERTO = "COM3"
 BAUDIOS = 115200
 INVERTIR = False          
 TAM = 80                  

@@ -1,37 +1,43 @@
-#include <FastLED.h>
 
-#define NUM_LEDS 64
-#define DATA_PIN 4
+const int filas[8] = {
+  2, 3, 4, 5, 6, 7, 8, 9
+};
 
-CRGB leds[NUM_LEDS];
+const int columnas[8] = {
+  10, 11, 12, 13, A0, A1, A2, A3
+};
 
 void setup() {
-
   Serial.begin(115200);
 
-  FastLED.addLeds<WS2812B, DATA_PIN, GRB>(leds, NUM_LEDS);
+  for (int i = 0; i < 8; i++) {
+    pinMode(filas[i], OUTPUT);
+    digitalWrite(filas[i], HIGH);
 
-  fill_solid(leds, NUM_LEDS, CRGB::Blue);
-  FastLED.show();
+    pinMode(columnas[i], INPUT_PULLUP);
+  }
 }
 
 void loop() {
 
-  if (Serial.available()) {
+  for (int f = 0; f < 8; f++) {
 
-    for (int i = 0; i < NUM_LEDS; i++) {
+    digitalWrite(filas[f], LOW);
+    delayMicroseconds(100);
 
-      while (Serial.available() < 3);
+    Serial.print(f + 1);
 
-      byte r = Serial.read();
-      byte g = Serial.read();
-      byte b = Serial.read();
+    for (int c = 0; c < 8; c++) {
+      int lectura = digitalRead(columnas[c]);
 
-      leds[i].r = r;
-      leds[i].g = g;
-      leds[i].b = b;
+      Serial.print(" ");
+      Serial.print(lectura == LOW ? 1 : 0);
     }
 
-    FastLED.show();
+    Serial.println();
+
+    digitalWrite(filas[f], HIGH);
   }
+
+  delay(20);
 }
